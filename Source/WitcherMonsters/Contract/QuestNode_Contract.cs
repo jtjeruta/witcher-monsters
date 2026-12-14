@@ -12,6 +12,16 @@ namespace WitcherMonsters
         protected override void RunInt()
         {
             Slate slate = QuestGen.slate;
+            if (slate.Exists("forcedSiteTile"))
+            {
+                int forced = slate.Get<int>("forcedSiteTile");
+                if (forced >= 0)
+                {
+                    slate.Set(storeAs.GetValue(slate), new PlanetTile(forced));
+                    return;
+                }
+            }
+
             Map map = slate.Get<Map>("map") ?? Find.AnyPlayerHomeMap;
             Settlement origin = slate.Get<Settlement>("originSettlement");
             int anchorTile = origin?.Tile ?? map?.Tile ?? -1;

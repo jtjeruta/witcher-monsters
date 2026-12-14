@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI.Group;
 
 namespace WitcherMonsters
 {
@@ -43,6 +45,32 @@ namespace WitcherMonsters
             }
 
             return faction;
+        }
+
+        public static void AssignAssaultLord(Map map, List<Pawn> pawns)
+        {
+            if (map == null || pawns == null || pawns.Count == 0)
+            {
+                return;
+            }
+
+            Faction faction = pawns[0].Faction;
+            if (faction == null)
+            {
+                return;
+            }
+
+            LordMaker.MakeNewLord(
+                faction,
+                new LordJob_AssaultColony(
+                    faction,
+                    canKidnap: false,
+                    canTimeoutOrFlee: false,
+                    sappers: false,
+                    useAvoidGridSmart: false,
+                    canSteal: false),
+                map,
+                pawns);
         }
     }
 }

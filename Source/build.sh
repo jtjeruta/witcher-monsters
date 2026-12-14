@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Builds Assemblies/WitcherMonsters.dll via dotnet SDK.
-# Harmony is provided at runtime by HugsLib / the game — do not ship 0Harmony.dll.
-# Set RIMWORLD_MANAGED to override the default game Managed folder path.
+# Harmony is provided at runtime by the game — do not ship 0Harmony.dll.
+# Set RIMWORLD_MANAGED to override the default game assembly folder path.
 
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-MANAGED="${RIMWORLD_MANAGED:-/Users/tristan/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorldMac.app/Contents/Resources/Data/Managed}"
+MANAGED="${RIMWORLD_MANAGED:-/Users/tristan/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Contents/MacOS}"
 DOTNET="${DOTNET:-/usr/local/share/dotnet/dotnet}"
 
 if [[ ! -d "$MANAGED" ]]; then
-  echo "ERROR: RimWorld Managed folder not found at: $MANAGED" >&2
+  echo "ERROR: RimWorld assembly folder not found at: $MANAGED" >&2
   exit 1
 fi
 

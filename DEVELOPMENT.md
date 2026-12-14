@@ -14,7 +14,7 @@ Internal documentation for contributors. **Spoils gameplay mechanics** — keep 
 
 ## Dependencies
 
-Requires **Biotech**, **Anomaly**, and **Witcher Base**. Leshen AI uses `JobGiver_AIAbilityFight`, `Ability.GetJob` for forest skip retreat, and `JobGiver_ShamblerWander`. Threat detection via `LeshenThreatUtility` (player colonists, humanlikes, hostiles).
+Requires **Biotech**, **Anomaly**, and **Witcher Base**. Targets **RimWorld 1.6 and 1.7**. The project builds as `net10.0` against the `Krafs.Rimworld.Ref` 1.7 reference assemblies (the installed game no longer ships separate Unity module DLLs; `UnityStubs.dll` does not match `Assembly-CSharp`'s `Vector2`). Leshen AI uses `JobGiver_AIAbilityFight`, `Ability.GetJob` for forest skip retreat, and `JobGiver_ShamblerWander`. Threat detection via `LeshenThreatUtility` (player colonists, humanlikes, hostiles).
 
 Optional Dark Ages encounter defs live in `ContractData/WitcherMonsters_ContractEncounters_DarkAges.xml` with `MayRequire="Van.Beasts"`.
 
@@ -40,7 +40,7 @@ Contract encounter and flavor data live in **`ContractData/`** (not `Defs/`) and
 
 Core pools: wolves, leshen, bear, sightstealers, shamblers, ghouls, drowners, gorehulk+shamblers, chimeras, devourers, revenant, metalhorror, sanguophage coven.
 
-Spawn entry flags: `manhunter` (animals), `useEntityHostility` (Anomaly entities), `hostileHumanlike` (Biotech sanguophages via `Sanguophages` faction). Optional `xenotype` forces a specific `XenotypeDef` at spawn (e.g. `Sanguophage`, `VRE_Strigoi`).
+Spawn entry flags: `manhunter` (animals), `useEntityHostility` (Anomaly entities), `hostileHumanlike` (Biotech sanguophages via `Sanguophages` faction). Optional `xenotype` forces a specific `XenotypeDef` at spawn (e.g. `Sanguophage`, `VRE_Strigoi`). After spawn, `hostileHumanlike` pawns are assigned `LordJob_AssaultColony` with `canTimeoutOrFlee: false` so they attack colonists instead of leaving the map.
 
 ### Site generation
 

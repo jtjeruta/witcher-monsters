@@ -64,9 +64,11 @@ namespace WitcherMonsters
             Settlement origin,
             Map map,
             bool acceptImmediately = false,
-            Pawn acceptor = null)
+            Pawn acceptor = null,
+            bool bypassResearch = false,
+            int? forcedSiteTile = null)
         {
-            if (!WitcherMonstersResearchUtility.IsWitcherTraditionsResearched())
+            if (!bypassResearch && !WitcherMonstersResearchUtility.IsWitcherTraditionsResearched())
             {
                 return null;
             }
@@ -78,6 +80,10 @@ namespace WitcherMonsters
 
             Slate slate = new Slate();
             FillSlateFromOffer(slate, offer, origin, map);
+            if (forcedSiteTile.HasValue)
+            {
+                slate.Set("forcedSiteTile", forcedSiteTile.Value);
+            }
             Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(
                 WitcherMonstersDefOf.WitcherMonsters_ContractHunt,
                 slate);

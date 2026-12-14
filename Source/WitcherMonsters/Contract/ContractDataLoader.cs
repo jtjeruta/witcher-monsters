@@ -47,9 +47,11 @@ namespace WitcherMonsters
 
             int loadedEncounters = encounters.Count;
             int vanBeastsLoaded = encounters.Count(e => e.requiredModPackageId == "Van.Beasts");
+            int vreSanguophageLoaded = encounters.Count(e => e.requiredModPackageId == "vanillaracesexpanded.sanguophage");
 
             Log.Message("[WitcherMonsters] Loaded " + loadedEncounters + " contract encounter defs ("
-                + vanBeastsLoaded + " Van.Beasts) and " + flavors.Count + " flavor variants.");
+                + vanBeastsLoaded + " Van.Beasts, "
+                + vreSanguophageLoaded + " VRE-Sanguophage) and " + flavors.Count + " flavor variants.");
         }
 
         private static void LoadFile(string path)

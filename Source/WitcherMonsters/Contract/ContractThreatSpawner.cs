@@ -15,6 +15,7 @@ namespace WitcherMonsters
             }
 
             MapComponent_ContractSite siteComp = GenStep_ContractScene.EnsureSiteComp(map);
+            var hostileHumanlikes = new List<Pawn>();
             int groupIndex = 0;
             foreach (ContractSpawnEntry entry in encounter.spawnEntries)
             {
@@ -36,12 +37,18 @@ namespace WitcherMonsters
 
                     GenSpawn.Spawn(pawn, cell, map);
                     spawned.Add(pawn);
+                    if (entry.hostileHumanlike)
+                    {
+                        hostileHumanlikes.Add(pawn);
+                    }
+
                     siteComp?.RegisterThreat(pawn);
                 }
 
                 groupIndex += count;
             }
 
+            SanguophageContractUtility.AssignAssaultLord(map, hostileHumanlikes);
             siteComp?.NotifyThreatSpawnComplete(spawned.Count);
             return spawned;
         }

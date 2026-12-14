@@ -32,11 +32,11 @@ Contract beasts cannot be tamed (including via Axii) or calmed with ideology abi
 
 Enable **dev mode**, open the debug actions menu, and use **Witcher Monsters → Spawn Leshen (contract beast)** to spawn one at the map edge.
 
-For contracts, visit a friendly settlement with a caravan or wait for the random world quest offer.
+On the world map, use **Witcher Monsters → Spawn contract quest**, click a tile, then pick the encounter.
 
 ## Compatibility
 
-- Built for **RimWorld 1.6**.
+- Built for **RimWorld 1.6 and 1.7**.
 - Requires **Biotech**, **Anomaly**, and **Witcher Base**.
 - Optional: **Van.Beasts** for extra contract encounter pools.
 - Optional: **Vanilla Races Expanded - Sanguophage** for extra vampire-variant contract pools.
